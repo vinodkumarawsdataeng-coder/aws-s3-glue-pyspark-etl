@@ -25,7 +25,7 @@ city
 age
 salary
 
-## 🧩 Architecture Overview
+### 🧩 Architecture Overview
 
 The pipeline follows a raw-to-curated data flow with Athena used for querying the curated data.
 
