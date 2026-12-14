@@ -183,13 +183,13 @@ curated/
     ├── city=Mumbai/
     └── city=Pune/
 
-# Each partition contains Parquet files similar to:
+### Each partition contains Parquet files similar to:
 
 part-00000-xxxx.snappy.parquet
 
 Partitioning by city makes it more efficient to query data for a specific city.
 
-# For example:
+### For example:
 
 SELECT *
 FROM customers
@@ -199,19 +199,19 @@ WHERE city = 'Bangalore';
 
 The project uses the AWS Glue Data Catalog to store metadata for the curated customer dataset.
 
-# A database was created:
+### A database was created:
 
 customer_etl_db
 
-# A table was created:
+### A table was created:
 
 customers
 
-# The table points to:
+### The table points to:
 
 s3://s3-to-s3-etl-jobs/curated/customers/
 
-# The table is defined as a partitioned Parquet table with:
+### The table is defined as a partitioned Parquet table with:
 
 city
 
@@ -225,7 +225,7 @@ Instead, the table metadata is created manually and the existing S3 partitions a
 
 ## 🔍 8. Register S3 Partitions
 
-# The curated data uses Hive-style partition folders:
+### The curated data uses Hive-style partition folders:
 
 city=Bangalore/
 city=Chennai/
@@ -235,7 +235,7 @@ city=Delhi/
 
 MSCK REPAIR TABLE customers;
 
-# This discovers the partition folders in:
+### This discovers the partition folders in:
 
 s3://s3-to-s3-etl-jobs/curated/customers/
 
@@ -243,7 +243,7 @@ and registers them in the AWS Glue Data Catalog.
 
 The command does not copy or modify the Parquet files.
 
-# Partitions can be checked using:
+### Partitions can be checked using:
 
 SHOW PARTITIONS customers;
 
@@ -257,29 +257,29 @@ Athena uses the AWS Glue Data Catalog metadata to understand the table structure
 
 customer_etl_db
 
-# The table is:
+### The table is:
 
 customers
 
-# The Athena query result location is:
+### The Athena query result location is:
 
 s3://s3-to-s3-etl-jobs/athena-results/
 
 Athena stores query results separately from the curated data.
 
 ## Example Athena Queries
-# View customer records
+### View customer records
 SELECT *
 FROM customers
 LIMIT 10;
 
 
-# Count customers
+### Count customers
 SELECT COUNT(*) AS total_customers
 FROM customers;
 
 
-# Check customers by city
+### Check customers by city
 SELECT
     city,
     COUNT(*) AS customer_count
@@ -288,13 +288,13 @@ GROUP BY city
 ORDER BY customer_count DESC;
 
 
-# Query a specific partition
+### Query a specific partition
 SELECT *
 FROM customers
 WHERE city = 'Bangalore';
 
 
-# Average salary by city
+### Average salary by city
 SELECT
     city,
     ROUND(AVG(salary), 2) AS avg_salary
@@ -303,7 +303,7 @@ GROUP BY city
 ORDER BY avg_salary DESC;
 
 
-# Salary category distribution
+### Salary category distribution
 SELECT
     salary_category,
     COUNT(*) AS customer_count
@@ -312,7 +312,7 @@ GROUP BY salary_category
 ORDER BY customer_count DESC;
 
 
-# Age category distribution
+### Age category distribution
 SELECT
     age_category,
     COUNT(*) AS customer_count
@@ -328,7 +328,7 @@ Additional SQL validation queries are included in:
 
 sql/validation_queries.sql
 
-# The queries can be used to validate:
+### The queries can be used to validate:
 
 Total customer records
 Duplicate customer IDs
