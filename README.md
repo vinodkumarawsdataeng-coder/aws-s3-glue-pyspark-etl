@@ -85,10 +85,10 @@ The ETL job uses an explicit schema instead of relying on automatic schema infer
 
 The schema contains:
 
-customer_id
-name
-city
-age
+customer_id,
+name,
+city,
+age,
 salary
 
 The Glue job receives the input and output S3 paths through job parameters.
