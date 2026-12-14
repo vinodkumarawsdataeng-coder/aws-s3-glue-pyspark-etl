@@ -137,24 +137,24 @@ ETL job status
 
 ## 5. Data Transformation
 
-# Additional columns are created during the transformation process.
+### Additional columns are created during the transformation process.
 
 Salary Category
 
-# Salary values are classified into:
+### Salary values are classified into:
 
 HIGH,
 MEDIUM,
 LOW,
 Age Category
 
-# Customers are classified into:
+### Customers are classified into:
 
 YOUNG,
 MIDDLE,
 SENIOR
 
-# The ETL job also adds:
+### The ETL job also adds:
 
 processing_date
 
